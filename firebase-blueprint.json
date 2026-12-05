@@ -1,0 +1,1614 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public profile information for a user (isolated from PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public display name."
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique username handle without @."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Profile avatar URL."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 280,
+          "description": "Short user biography."
+        },
+        "moodStatus": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Current vibe or feeling status."
+        },
+        "themeColor": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "User profile accent theme color hex or token."
+        },
+        "appThemeId": {
+          "type": "string",
+          "enum": ["burgundy", "royal_blue", "modern_green", "elegant_purple"],
+          "maxLength": 32,
+          "description": "Selected global app theme preset identifier."
+        },
+        "karmaPoints": {
+          "type": "integer",
+          "description": "Community contribution points."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "maxLength": 20,
+          "description": "Visibility scope for directory queries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        },
+        "followersCount": {
+          "type": "integer",
+          "description": "Total count of real followers in the community."
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Optional user profile cover photo URL."
+        },
+        "college": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "User college, university, or educational department."
+        },
+        "relationshipStatus": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Social relationship status (e.g. single, engaged, married)."
+        },
+        "birthDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Date of birth string."
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Current city of residence."
+        },
+        "hometown": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Original hometown city or governorate."
+        },
+        "work": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Workplace or current profession."
+        },
+        "isVerified": {
+          "type": "boolean",
+          "description": "Whether the user account is officially verified."
+        },
+        "isBanned": {
+          "type": "boolean",
+          "description": "Whether the user account is banned."
+        },
+        "restrictedAccess": {
+          "type": "boolean",
+          "description": "Whether the user post access is restricted."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "handle",
+        "avatarUrl",
+        "bio",
+        "moodStatus",
+        "karmaPoints",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII document for the user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "description": "Private user email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Saved post reference stored under a user's bookmarks subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID who bookmarked the post."
+        },
+        "postId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID of the bookmarked post."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when bookmarked."
+        }
+      },
+      "required": ["uid", "postId", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Social feed post supporting standard posts, feelings/locations, live polls, time capsules, and voice notes.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the post creator."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the author."
+        },
+        "authorHandle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Handle of the author."
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Avatar URL of the author."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Main text content of the post."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Optional image or video data URL or asset path from gallery."
+        },
+        "mediaUrls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional list of multiple image URLs for multi-photo posts (up to 8)."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["", "image", "video"],
+          "maxLength": 20,
+          "description": "Optional explicit media type classification."
+        },
+        "postType": {
+          "type": "string",
+          "enum": ["standard", "poll", "capsule", "voice"],
+          "maxLength": 20,
+          "description": "Type of interactive post."
+        },
+        "vibeTag": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Feeling, activity, check-in location, or topic classification."
+        },
+        "pollQuestion": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Question text if postType is poll."
+        },
+        "pollOption1": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "First poll option."
+        },
+        "pollOption2": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Second poll option."
+        },
+        "pollVotes1": {
+          "type": "integer",
+          "description": "Votes count for option 1."
+        },
+        "pollVotes2": {
+          "type": "integer",
+          "description": "Votes count for option 2."
+        },
+        "capsuleUnlockDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ISO date string when time capsule unlocks."
+        },
+        "audioDurationSec": {
+          "type": "integer",
+          "description": "Duration in seconds for voice note posts."
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Total primary reactions."
+        },
+        "fireCount": {
+          "type": "integer",
+          "description": "Total love/fire reactions."
+        },
+        "mindblownCount": {
+          "type": "integer",
+          "description": "Total wow/haha/expressive reactions."
+        },
+        "reactionCounts": {
+          "type": "object",
+          "description": "Per-type reaction counts map (like, love, care, haha, wow, sad, angry)."
+        },
+        "commentsCount": {
+          "type": "integer",
+          "description": "Total comments count."
+        },
+        "sharesCount": {
+          "type": "integer",
+          "description": "Total shares/reposts count."
+        },
+        "edited": {
+          "type": "boolean",
+          "description": "Whether the post was edited by its author."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "followers"],
+          "maxLength": 20,
+          "description": "Visibility filter field."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending", "archived"],
+          "maxLength": 20,
+          "description": "Administrative publication/moderation status."
+        },
+        "pageId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Optional Page ID when published as a Page."
+        },
+        "groupId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Optional Group ID when published in a Group."
+        },
+        "groupName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional Group name snapshot."
+        },
+        "sharedOriginalPostId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Original post ID when reposted."
+        },
+        "sharedOriginalAuthorId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Original post author UID when reposted."
+        },
+        "sharedOriginalAuthorName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Original post author name when reposted."
+        },
+        "sharedOriginalAuthorHandle": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Original post author handle when reposted."
+        },
+        "sharedOriginalAuthorAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Original post author avatar URL when reposted."
+        },
+        "sharedOriginalContent": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Original post text snapshot when reposted."
+        },
+        "sharedOriginalMediaUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Original post media URL snapshot when reposted."
+        },
+        "shareUserCaption": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Caption added by the sharing user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorHandle",
+        "authorAvatar",
+        "content",
+        "mediaUrl",
+        "postType",
+        "vibeTag",
+        "pollQuestion",
+        "pollOption1",
+        "pollOption2",
+        "pollVotes1",
+        "pollVotes2",
+        "capsuleUnlockDate",
+        "audioDurationSec",
+        "likesCount",
+        "fireCount",
+        "mindblownCount",
+        "commentsCount",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User comment or reply on a social post.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent post ID."
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Comment author UID."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Comment author display name."
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Comment author avatar URL."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "Comment text content."
+        },
+        "parentCommentId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Parent comment ID when this comment is a reply."
+        },
+        "replyToAuthorName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Author name of the parent comment being replied to."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Optional attached image URL in comment."
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Total reactions/likes on this comment."
+        },
+        "edited": {
+          "type": "boolean",
+          "description": "Whether the comment was edited."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "postId",
+        "authorId",
+        "authorName",
+        "authorAvatar",
+        "content",
+        "createdAt"
+      ]
+    },
+    "PostReaction": {
+      "title": "PostReaction",
+      "description": "Individual user reaction on a post.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target post ID."
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Reacting user UID."
+        },
+        "reactionType": {
+          "type": "string",
+          "enum": ["like", "love", "care", "haha", "wow", "sad", "angry", "fire", "mindblown"],
+          "maxLength": 20,
+          "description": "Reaction category."
+        },
+        "userName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Reactor display name snapshot."
+        },
+        "userHandle": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Reactor handle snapshot."
+        },
+        "userAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Reactor avatar URL snapshot."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["postId", "userId", "reactionType", "createdAt", "updatedAt"]
+    },
+    "CommentLike": {
+      "title": "CommentLike",
+      "description": "Individual user like or reaction on a comment or reply.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent post ID."
+        },
+        "commentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target comment or reply ID."
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "User UID who liked the comment."
+        },
+        "reactionType": {
+          "type": "string",
+          "enum": ["like", "love", "care", "haha", "wow", "sad", "angry", "fire", "clap", "bless", "hundred"],
+          "maxLength": 20,
+          "description": "Comment reaction type."
+        },
+        "userName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Reactor display name."
+        },
+        "userAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Reactor avatar URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp."
+        }
+      },
+      "required": ["postId", "commentId", "userId", "reactionType", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Interactive story card shared by a user.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Creator UID."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Creator display name."
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Creator avatar URL."
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280,
+          "description": "Story overlay text caption."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Story background image or video URL from gallery."
+        },
+        "themeColor": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Accent color theme."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "enum": [15, 30, 60],
+          "description": "Story playback duration in seconds (15, 30, or 60)."
+        },
+        "authorHandle": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Creator username handle."
+        },
+        "isOfficial": {
+          "type": "boolean",
+          "description": "Whether the story belongs to an official platform account."
+        },
+        "filterId": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional visual filter identifier."
+        },
+        "filterCss": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Optional CSS filter string."
+        },
+        "viewsCount": {
+          "type": "integer",
+          "description": "Number of story views."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "maxLength": 20,
+          "description": "Visibility scope."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorAvatar",
+        "caption",
+        "mediaUrl",
+        "themeColor",
+        "viewsCount",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LiveRoom": {
+      "title": "LiveRoom",
+      "description": "Interactive live audio/discussion room or Group.",
+      "type": "object",
+      "properties": {
+        "hostId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the room host."
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Host display name."
+        },
+        "hostAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Host avatar URL."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Room title."
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Discussion category."
+        },
+        "listenersCount": {
+          "type": "integer",
+          "description": "Active participant count."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the room is currently live."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "maxLength": 20,
+          "description": "Visibility scope."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "hostId",
+        "hostName",
+        "hostAvatar",
+        "title",
+        "topic",
+        "listenersCount",
+        "isActive",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MarketplaceItem": {
+      "title": "MarketplaceItem",
+      "description": "Product listing in Facebook Marketplace.",
+      "type": "object",
+      "properties": {
+        "sellerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Seller UID."
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Seller display name."
+        },
+        "sellerAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Seller avatar URL."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Product title."
+        },
+        "price": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Formatted price string."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "City or region."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Product category."
+        },
+        "subCategory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Product subcategory (e.g. إلكترونيات, أزياء, منزل)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Product primary image URL or gallery data URL."
+        },
+        "imageUrls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional list of multiple product image URLs."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "maxLength": 20,
+          "description": "Visibility scope."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "sellerId",
+        "sellerName",
+        "sellerAvatar",
+        "title",
+        "price",
+        "location",
+        "category",
+        "imageUrl",
+        "visibility",
+        "createdAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time Messenger chat message (private 1-on-1 or public live room).",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Sender UID."
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Sender display name."
+        },
+        "senderAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Sender avatar URL."
+        },
+        "recipientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Recipient UID or 'all' for public live stream comments."
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Deterministic DM conversation identifier or 'public_live_chat'."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Message text content."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Optional attached image, video, or file URL."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["", "image", "video", "file", "audio"],
+          "maxLength": 20,
+          "description": "Attachment media classification."
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Original attachment filename."
+        },
+        "fileSize": {
+          "type": "integer",
+          "description": "Attachment file size in bytes."
+        },
+        "audioUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Optional voice note audio URL."
+        },
+        "audioDurationSec": {
+          "type": "integer",
+          "description": "Voice note duration in seconds."
+        },
+        "replyToId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Referenced parent message ID when replying."
+        },
+        "replyToText": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Quoted text snippet of the replied message."
+        },
+        "replyToSenderName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Display name of the replied message sender."
+        },
+        "edited": {
+          "type": "boolean",
+          "description": "Whether the message was edited by the sender."
+        },
+        "deletedForEveryone": {
+          "type": "boolean",
+          "description": "Whether the message was deleted/unsent by the sender."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["sent", "delivered", "read"],
+          "maxLength": 20,
+          "description": "Message delivery lifecycle status."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["private", "public"],
+          "maxLength": 20,
+          "description": "Privacy visibility scope."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        },
+        "deliveredAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when recipient received message."
+        },
+        "readAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when recipient read message."
+        }
+      },
+      "required": [
+        "senderId",
+        "senderName",
+        "senderAvatar",
+        "recipientId",
+        "conversationId",
+        "text",
+        "status",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConversationState": {
+      "title": "ConversationState",
+      "description": "Real-time typing indicator and metadata for a 1-on-1 private conversation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Deterministic conversation ID."
+        },
+        "participant1": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "First participant UID."
+        },
+        "participant2": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Second participant UID."
+        },
+        "typingUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID currently typing or empty string."
+        },
+        "typingUntilMs": {
+          "type": "integer",
+          "description": "Epoch millisecond expiry for typing indicator."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "participant1",
+        "participant2",
+        "typingUid",
+        "typingUntilMs",
+        "updatedAt"
+      ]
+    },
+    "SearchHistory": {
+      "title": "SearchHistory",
+      "description": "Recent search queries saved under a user's searchHistory subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID."
+        },
+        "queryText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Search query text."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when searched."
+        }
+      },
+      "required": ["uid", "queryText", "createdAt"]
+    },
+    "Page": {
+      "title": "Page",
+      "description": "Public or official page entity.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique Page document ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Page title or brand name."
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Page username handle without @."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["public", "private_official"],
+          "description": "Page type (public or official)."
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Page category."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Page bio and description."
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Page cover photo URL."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Page profile avatar URL."
+        },
+        "followersCount": {
+          "type": "integer",
+          "description": "Follower count."
+        },
+        "ownerName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Page creator display name."
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Page creator UID."
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional external website URL."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional contact phone or WhatsApp."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Visibility scope."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      },
+      "required": ["id", "name", "type", "category", "ownerUid", "ownerName", "visibility", "createdAt"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Public or private social community group.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique Group document ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Group name."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["public", "private"],
+          "description": "Group privacy type."
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Group category."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Group description."
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Group cover photo URL."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Group avatar URL."
+        },
+        "membersCount": {
+          "type": "integer",
+          "description": "Total member count."
+        },
+        "adminName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Group creator display name."
+        },
+        "adminUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Group creator UID."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Visibility scope."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      },
+      "required": ["id", "name", "type", "category", "adminUid", "adminName", "visibility", "createdAt"]
+    },
+    "MediaCatalogItem": {
+      "title": "MediaCatalogItem",
+      "description": "Populated movie, series, or TV program loaded from free public APIs or JSON data sources.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique catalog item document ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Movie or series title."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["movie", "series", "program"],
+          "description": "Media type classification."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Genre or category label."
+        },
+        "origin": {
+          "type": "string",
+          "enum": ["arabic", "global", "turkish"],
+          "description": "Content origin."
+        },
+        "region": {
+          "type": "string",
+          "enum": ["egypt", "arab", "turkish", "global"],
+          "description": "Regional classification."
+        },
+        "year": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "Release year."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Synopsis or summary."
+        },
+        "cast": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Featured cast or creators."
+        },
+        "director": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Director or studio."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Poster image URL."
+        },
+        "backdropUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Backdrop image URL."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Viewer rating."
+        },
+        "totalEpisodes": {
+          "type": "integer",
+          "description": "Number of episodes."
+        },
+        "sourceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "External API or JSON data source name."
+        },
+        "primaryVideoUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "Primary playable stream or MP4 URL."
+        },
+        "streamId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Optional embeddable stream identifier."
+        },
+        "episodesJson": {
+          "type": "string",
+          "maxLength": 12000,
+          "description": "Serialized episodes JSON array."
+        },
+        "uploaderUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Verified UID that synced the catalog entry."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Visibility scope."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "type",
+        "category",
+        "origin",
+        "region",
+        "year",
+        "description",
+        "imageUrl",
+        "backdropUrl",
+        "rating",
+        "totalEpisodes",
+        "sourceName",
+        "primaryVideoUrl",
+        "streamId",
+        "episodesJson",
+        "uploaderUid",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserTwoFactorConfig": {
+      "title": "UserTwoFactorConfig",
+      "description": "Strictly isolated Two-Factor SMS Authentication configuration per verified user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether SMS 2FA is active."
+        },
+        "phoneMasked": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "description": "Masked SMS phone number display (no raw full phone stored publicly)."
+        },
+        "phoneCountryCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8,
+          "description": "Dial country prefix."
+        },
+        "deliveryProvider": {
+          "type": "string",
+          "enum": ["server_otp", "firebase_mfa", "twilio_sms"],
+          "description": "Verified SMS delivery engine."
+        },
+        "requireOnLogin": {
+          "type": "boolean",
+          "description": "Require SMS OTP on account login."
+        },
+        "requireOnProfileEdit": {
+          "type": "boolean",
+          "description": "Require SMS OTP on sensitive profile or password changes."
+        },
+        "backupCodesRemaining": {
+          "type": "integer",
+          "description": "Remaining unused single-use backup codes."
+        },
+        "lastVerifiedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last successful SMS OTP verification timestamp."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "enabled",
+        "phoneMasked",
+        "phoneCountryCode",
+        "deliveryProvider",
+        "requireOnLogin",
+        "requireOnProfileEdit",
+        "backupCodesRemaining",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Pending, accepted, or rejected friend request between two users.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Deterministic friend request document ID."
+        },
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the user who initiated the friend request."
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the sender."
+        },
+        "senderHandle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Handle of the sender."
+        },
+        "senderAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Avatar URL of the sender."
+        },
+        "senderBio": {
+          "type": "string",
+          "maxLength": 280,
+          "description": "Bio summary of the sender."
+        },
+        "recipientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the user receiving the friend request."
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the recipient."
+        },
+        "recipientHandle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Handle of the recipient."
+        },
+        "recipientAvatar": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Avatar URL of the recipient."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "rejected"],
+          "description": "Friend request approval state."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "senderId",
+        "senderName",
+        "senderHandle",
+        "senderAvatar",
+        "recipientId",
+        "recipientName",
+        "recipientHandle",
+        "recipientAvatar",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public user profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII storage per user."
+    },
+    "/users/{userId}/twoFactorAuth/{docId}": {
+      "schema": { "$ref": "#/entities/UserTwoFactorConfig" },
+      "description": "Strictly isolated SMS 2FA configuration per verified user."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Saved post bookmarks belonging to a specific user."
+    },
+    "/users/{userId}/searchHistory/{searchId}": {
+      "schema": { "$ref": "#/entities/SearchHistory" },
+      "description": "Recent search history entries belonging to a specific user."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Main social feed posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments belonging to a specific post."
+    },
+    "/posts/{postId}/comments/{commentId}/likes/{likeId}": {
+      "schema": { "$ref": "#/entities/CommentLike" },
+      "description": "User likes belonging to a specific comment or reply."
+    },
+    "/posts/{postId}/reactions/{reactionId}": {
+      "schema": { "$ref": "#/entities/PostReaction" },
+      "description": "User reactions belonging to a specific post."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Ephemeral visual stories."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/LiveRoom" },
+      "description": "Live discussion rooms and groups."
+    },
+    "/marketplace/{itemId}": {
+      "schema": { "$ref": "#/entities/MarketplaceItem" },
+      "description": "Marketplace product listings."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Private 1-on-1 Messenger messages and public live stream chat."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ConversationState" },
+      "description": "Typing indicators and conversation state between two participants."
+    },
+    "/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/Page" },
+      "description": "Public and official pages."
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/Group" },
+      "description": "Social community groups."
+    },
+    "/mediaCatalog/{itemId}": {
+      "schema": { "$ref": "#/entities/MediaCatalogItem" },
+      "description": "Curated movies and series populated by the Database Loader."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Pending, accepted, and rejected friend requests between users."
+    }
+  }
+}

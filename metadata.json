@@ -1,0 +1,6 @@
+{
+  "name": "feedback",
+  "description": "منصة تواصل اجتماعي متكاملة بميزات تفاعلية مبتكرة تشمل القصص التفاعلية، مجالس النقاش الصوتية، الكبسولات الزمنية، واستطلاعات الرأي الحية.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
